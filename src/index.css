@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Pixelify+Sans:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "VT323", monospace;
+  --font-pixel: "Pixelify Sans", sans-serif;
+
+  --color-neon-cyan: #00ffff;
+  --color-neon-magenta: #ff00ff;
+  --color-neon-lime: #39ff14;
+  --color-neon-yellow: #fff200;
+  --color-dark-bg: #000000;
+  --color-dark-surface: #0a0a0a;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-white font-sans antialiased overflow-x-hidden;
+    background-image: radial-gradient(circle at center, #1a001a 0%, #000000 100%);
+  }
+}
+
+@layer utilities {
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+  }
+
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--color-neon-magenta);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+  }
+
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--color-neon-cyan);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+  }
+
+  @keyframes glitch-anim {
+    0% { clip: rect(31px, 9999px, 94px, 0); transform: skew(0.85deg); }
+    5% { clip: rect(70px, 9999px, 71px, 0); transform: skew(0.85deg); }
+    10% { clip: rect(29px, 9999px, 83px, 0); transform: skew(0.85deg); }
+    15% { clip: rect(16px, 9999px, 20px, 0); transform: skew(0.85deg); }
+    20% { clip: rect(32px, 9999px, 86px, 0); transform: skew(0.85deg); }
+    25% { clip: rect(6px, 9999px, 66px, 0); transform: skew(0.85deg); }
+    30% { clip: rect(61px, 9999px, 50px, 0); transform: skew(0.85deg); }
+    35% { clip: rect(85px, 9999px, 5px, 0); transform: skew(0.85deg); }
+    40% { clip: rect(60px, 9999px, 14px, 0); transform: skew(0.85deg); }
+    45% { clip: rect(100px, 9999px, 49px, 0); transform: skew(0.85deg); }
+    50% { clip: rect(87px, 9999px, 34px, 0); transform: skew(0.85deg); }
+    55% { clip: rect(14px, 9999px, 33px, 0); transform: skew(0.85deg); }
+    60% { clip: rect(62px, 9999px, 87px, 0); transform: skew(0.85deg); }
+    65% { clip: rect(52px, 9999px, 50px, 0); transform: skew(0.85deg); }
+    70% { clip: rect(85px, 9999px, 55px, 0); transform: skew(0.85deg); }
+    75% { clip: rect(98px, 9999px, 52px, 0); transform: skew(0.85deg); }
+    80% { clip: rect(53px, 9999px, 20px, 0); transform: skew(0.85deg); }
+    85% { clip: rect(100px, 9999px, 7px, 0); transform: skew(0.85deg); }
+    90% { clip: rect(32px, 9999px, 91px, 0); transform: skew(0.85deg); }
+    95% { clip: rect(36px, 9999px, 64px, 0); transform: skew(0.85deg); }
+    100% { clip: rect(100px, 9999px, 21px, 0); transform: skew(0.85deg); }
+  }
+
+  @keyframes glitch-anim2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); transform: skew(0.13deg); }
+    5% { clip: rect(52px, 9999px, 2px, 0); transform: skew(0.13deg); }
+    10% { clip: rect(18px, 9999px, 92px, 0); transform: skew(0.13deg); }
+    15% { clip: rect(55px, 9999px, 49px, 0); transform: skew(0.13deg); }
+    20% { clip: rect(2px, 9999px, 98px, 0); transform: skew(0.13deg); }
+    25% { clip: rect(66px, 9999px, 69px, 0); transform: skew(0.13deg); }
+    30% { clip: rect(72px, 9999px, 1px, 0); transform: skew(0.13deg); }
+    35% { clip: rect(38px, 9999px, 55px, 0); transform: skew(0.13deg); }
+    40% { clip: rect(13px, 9999px, 22px, 0); transform: skew(0.13deg); }
+    45% { clip: rect(79px, 9999px, 55px, 0); transform: skew(0.13deg); }
+    50% { clip: rect(65px, 9999px, 16px, 0); transform: skew(0.13deg); }
+    55% { clip: rect(60px, 9999px, 49px, 0); transform: skew(0.13deg); }
+    60% { clip: rect(57px, 9999px, 2px, 0); transform: skew(0.13deg); }
+    65% { clip: rect(98px, 9999px, 7px, 0); transform: skew(0.13deg); }
+    70% { clip: rect(21px, 9999px, 44px, 0); transform: skew(0.13deg); }
+    75% { clip: rect(79px, 9999px, 79px, 0); transform: skew(0.13deg); }
+    80% { clip: rect(4px, 9999px, 97px, 0); transform: skew(0.13deg); }
+    85% { clip: rect(65px, 9999px, 45px, 0); transform: skew(0.13deg); }
+    90% { clip: rect(32px, 9999px, 77px, 0); transform: skew(0.13deg); }
+    95% { clip: rect(90px, 9999px, 75px, 0); transform: skew(0.13deg); }
+    100% { clip: rect(46px, 9999px, 11px, 0); transform: skew(0.13deg); }
+  }
+
+  .scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 100;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    pointer-events: none;
+    animation: scanline 10s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { bottom: 100%; }
+    100% { bottom: -100px; }
+  }
+
+  .static-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .tearing {
+    animation: tearing 2s infinite;
+  }
+
+  @keyframes tearing {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-5px) skewX(5deg); }
+    21% { transform: translateX(5px) skewX(-5deg); }
+    22% { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }
+
+  .neon-border-cyan { border: 2px solid var(--color-neon-cyan); }
+  .neon-border-magenta { border: 2px solid var(--color-neon-magenta); }
+  
+  .bg-grid {
+    background-size: 20px 20px;
+    background-image: 
+      linear-gradient(to right, rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+  }
+}
